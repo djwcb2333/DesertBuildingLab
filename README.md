@@ -6,7 +6,9 @@
 
 **最初灵感来源：**[Oskar Stålberg](https://oskarstalberg.com/) 的交互房屋实验 [Brick Block](https://oskarstalberg.com/game/house/index.html)（原始 `house` 页面）。本项目受到“点击增减单元格、邻接结果随布局自动更新”的操作方式启发，再针对 Unreal 编辑阶段的场景制作扩展支撑、楼梯、附件和资产管理。当前 Unreal 插件与模块规则由本项目独立编写，公开仓库未移植或收录原作代码与美术资源。
 
-当前版本：`0.4.9-ui.1`。开发与实际编译验证环境：**Unreal Engine 5.8.2 / Windows 64 位**。这是持续迭代的实验工具，当前未建立其他引擎版本兼容矩阵。它属于规则驱动的编辑期 PCG，使用自定义 C++／Slate 设计器，并非 Unreal PCG Graph。
+当前版本：`0.4.9-ui.2`。历史开发环境为 **Unreal Engine 5.8.2 / Windows 64 位**，本次资源安装修复针对 UE 5.8 系列。其他引擎、系统及项目配置没有完整兼容矩阵。它属于规则驱动的编辑期 PCG，使用自定义 C++／Slate 设计器，并非 Unreal PCG Graph。
+
+**0.4.9-ui.2：公开美术自动安装与目录迁移。** 完整下载仓库并编译后，第一次打开设计器会把公开预设安装到项目 Content；在右栏的“公开预设美术目录”可以选择项目内新目录，移动已有预设及该目录内新增的资源。详见[公开美术安装与迁移](Docs/PublicArtInstallation.md)。
 
 本次累积更新包含相邻楼层楼梯、独立屋顶点缀和上层门槛，以及设计器分区、三种编辑模式和自动支柱恢复。详见[更新记录](Docs/CHANGELOG.md)与[0.4.9 发布说明](Docs/ReleaseNotes_0.4.9-ui.1.md)。连续墙段与 Houdini 仍是评估方向，本次未实施。
 
@@ -83,7 +85,7 @@ YourProject/
 
 仓库同时提供可选的 **ExampleHouse 建筑样例**与可编辑美术源：52 件模型 FBX、31 张自制／AI 辅助 PNG。运行样例使用 106 件 Unreal 资产，包括 Design、Style、BP 和 103 件美术依赖。公开版木纹采用本项目自制贴图，替换了开发环境中比较过的 Adobe 材质；它的木纹外观与私有开发版有所不同。
 
-安装样例时，先关闭编辑器，将仓库的 `Examples/Content/DesertBuildingLabOpenSource` 整个文件夹复制到项目的 `Content/DesertBuildingLabOpenSource`，保留内部包层级和名称。打开项目后，在设计器的 Style 选择器中载入 `DA_ExampleHouse_Style`，或将 `Buildings/ExampleHouse/Blueprints/BP_ExampleHouse` 拖入关卡。样例详细路径见 [Examples/manifest.json](Examples/manifest.json) 和[操作指南](Docs/GettingStarted.md#2-安装可选建筑样例)。它是可选的项目 Content，插件源码没有强绑定这套美术。
+0.4.9-ui.2 首次打开设计器自动安装样例到 `Content/DesertBuildingLabOpenSource` 并读取公开 Style。不覆盖现有资产；如果尚未成功，可在右栏使用“安装 / 检查”。旧版仍可手工复制整个样例文件夹并选择 `DA_ExampleHouse_Style`。样例内容见 [Examples/manifest.json](Examples/manifest.json)，操作见[公开美术安装与迁移](Docs/PublicArtInstallation.md)。插件仍支持自定义 Style。
 
 仓库中的美术文件以 `ASSET_LICENSE.md` 为准，代码、文档和本项目公开资源按 MIT 许可声明；AI 辅助贴图已标注制作方式。原开发环境中使用过的第三方下载资产不随公开版再分发。也可以使用自己的 `DesertBuildingStyle` 和美术资源。
 
@@ -111,14 +113,15 @@ MyVillage/
 
 | 版本／范围 | 实际检查 |
 |---|---|
-| 0.4.9-ui.1 本轮 | UE5.8.2 Editor 实际编译成功、源码同步；真实 Slate 设计器 API **168/168**：支柱开关、四角柱链、三模式、原位点缀编辑、草稿撤销边界、保存再载入及真实关卡承托射线；两张原生 Slate 截图 |
+| 0.4.9-ui.2 本次专项 | UE5.8.4／Win64 Editor 编译成功；干净隔离项目内安装、真实目录迁移和重启检查，实际 Slate 正式网格与材质引用验证。见[专项验证](Docs/Verification_0.4.9-ui.2.json) |
+| 0.4.9-ui.1 历史 | UE5.8.2 Editor 实际编译成功、源码同步；真实 Slate 设计器 API **168/168**：支柱开关、四角柱链、三模式、原位点缀编辑、草稿撤销边界、保存再载入及真实关卡承托射线；两张原生 Slate 截图 |
 | 0.4.8-stairs.1 历史 | 楼梯 **250/250**、门槛 **491/491**、点缀 **128/128**，合计历史 **869** 项；本轮未声明重跑 |
 | 0.4.7-assets.1 原开发配置历史 | 保存流程 **264/264**：分类目录、引用、材质替换、同根复用、跨根复制、冲突拒绝、旧数据、保存重开与实例同步 |
 | 0.4.7-assets.1 公开 ExampleHouse 历史 | **204/204** 项示例生成与资源检查；103件美术依赖、30张实际使用贴图、六张自制木材替代、导入记录和私有路径检查；本次未重新生成样例 |
 
-[本次验证摘要与源码哈希](Docs/Verification_0.4.9-ui.1.json)。不同版本数字不能相加称为本轮全流程测试。Slate API不是物理鼠标操作；保存再载入不等于磁盘卸载／编辑器重启；原生射线与胶囊扫描不等于实际角色行走。
+[0.4.9-ui.2 专项验证摘要与源码哈希](Docs/Verification_0.4.9-ui.2.json) · [0.4.9-ui.1 历史验证](Docs/Verification_0.4.9-ui.1.json)。不同版本数字不能相加称为本轮全流程测试。Slate API不是物理鼠标操作；原生射线与胶囊扫描不等于实际角色行走。
 
-未验证新项目完整接入、PIE CharacterMovement、NavMesh、最终游戏打包、性能、其他引擎版本及最终美术接受。换用资源后仍需检查拼接、洞口、碰撞与楼梯，详细边界见[发布说明](Docs/ReleaseNotes_0.4.9-ui.1.md)。
+未验证所有实际项目环境、PIE CharacterMovement、NavMesh、最终游戏打包、性能、其他操作系统及美术接受。换用资源后仍需检查拼接、洞口、碰撞与楼梯，详细边界见[新版发布说明](Docs/ReleaseNotes_0.4.9-ui.2.md)。
 
 ## 开发结构
 

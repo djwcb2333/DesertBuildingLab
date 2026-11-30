@@ -20,6 +20,7 @@ class IDetailsView;
 class SDesertModulePreviewViewport;
 class FAssetThumbnail;
 class FAssetThumbnailPool;
+class SEditableTextBox;
 
 /** 持久素材与编辑草稿明确分开。点击只修改预览，保存才传播到绑定实例。 */
 class SDesertBuildingDesigner : public SCompoundWidget, public FGCObject, public FEditorUndoClient
@@ -86,6 +87,8 @@ private:
     bool bDraftDirty = false;
     TObjectPtr<ADesertBuilding> PreviewBuilding = nullptr;
     TObjectPtr<UDesertBuildingStyle> DraftStyle = nullptr;
+    FString PublicArtStatus;
+    TSharedPtr<SEditableTextBox> PublicArtPathBox;
     TObjectPtr<UDesertBuildingDesign> LoadedDesign = nullptr;
     TObjectPtr<UStaticMeshComponent> PreviewGround = nullptr;
     TUniquePtr<FAdvancedPreviewScene> PreviewScene;

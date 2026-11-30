@@ -1,0 +1,418 @@
+{
+  "schema": 1,
+  "version": "0.4.9-ui.2",
+  "date": "2026-12-01",
+  "engine": "Unreal Engine 5.8.4 / Windows 64-bit",
+  "compiled_editor_target": true,
+  "compile_log_sha256": "06204da1125434b291529c6c43a44686a32d72af3d8243c376e202b321bf4a5a",
+  "source_inventory": [
+    {
+      "path": "Source/DesertBuildingLab/DesertBuilding.cpp",
+      "bytes": 64294,
+      "sha256": "34a218831532edda972bf082615e02b65d262b4f13fede1d20eecd4d283cfbf2"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuilding.h",
+      "bytes": 30096,
+      "sha256": "8e1604b26ec03584683acc932a984927f139147757a3dfa69fd6a4c8b8257d1e"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingBlocks.cpp",
+      "bytes": 67654,
+      "sha256": "66e81479b6a2e27121c9e54ca22684a054d729e85420e12bebd147eaa114f11f"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingDesign.cpp",
+      "bytes": 2020,
+      "sha256": "b3025665d8f17bf35a0a08a7284c2598bfc17d5470f827c91fdc6b800e9aefa0"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingDesign.h",
+      "bytes": 3783,
+      "sha256": "d1cf5fe891415cec25dfef1031ce92517ab967d33d550b9eb8bc33372471f636"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingLab.Build.cs",
+      "bytes": 372,
+      "sha256": "ef035050b4504f7e03afb0baf832b2d74fb988401f7a2048e1eb81fe15e6179b"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingLabModule.cpp",
+      "bytes": 176,
+      "sha256": "6eb3de0b535501b3ba48cde73763cadf9ddf1321800cd727fec19c7a53c8eaa9"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingMaterialRootComponent.cpp",
+      "bytes": 2399,
+      "sha256": "a41cb62e6335bc4fc5b602ef0e57b4de67af98b530a8481f923b06fb1d991b8d"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingMaterialRootComponent.h",
+      "bytes": 1006,
+      "sha256": "1b1043ea83941578e618d41d10dc87d3e1819a3d17b077c4330d9f6645a66166"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingModule.cpp",
+      "bytes": 29336,
+      "sha256": "f8a7f08e484d0ae274fcf7104e02e778cf8721083c0034b66c48babd06cbc5e5"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingModule.h",
+      "bytes": 9793,
+      "sha256": "2a7761f255c7b967c19868c3edd0a7444021c491e151d15ce537fda10a3cb63b"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingRoofDecorations.cpp",
+      "bytes": 9911,
+      "sha256": "e104a1ecce8d5f6b9fe80eed983606538e1ccfbf01fa9022f519e6d806059deb"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingRoofDecorations.h",
+      "bytes": 1888,
+      "sha256": "6a531b62151da777f66aec5458e24832cd7894a2567bacec5b1bcbb1a6c757ad"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingRoomAppearance.cpp",
+      "bytes": 6867,
+      "sha256": "6b4c911f930bfa11fb7e9ded04a6e3bf13b094baf70340156fbf090d37737f61"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertBuildingStyle.h",
+      "bytes": 25865,
+      "sha256": "c331c3816dc6b2cfebb1eeebbad07585da7ecee7c29e1fa8b326b76a40e58d02"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertInteraction.cpp",
+      "bytes": 10833,
+      "sha256": "c84d91bdaa691febfef20bc3badf4937ba80e3b89162638f8d70e397ae65ea54"
+    },
+    {
+      "path": "Source/DesertBuildingLab/DesertInteraction.h",
+      "bytes": 1952,
+      "sha256": "b75b213e380ce2ca0fc5d1d266ff273fbdddbe836fba335a3df4ea519cb2e55b"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingAssetCollection.cpp",
+      "bytes": 25278,
+      "sha256": "aa82dce12e0f6d795d02a46d851b26c9866abce0868c25042ce6a7ef03c4af17"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingAssetCollection.h",
+      "bytes": 857,
+      "sha256": "ef83a1620325fabd537475b486f565032b0bba0baaedfc3d974858657c3cd2d4"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingDefaults.h",
+      "bytes": 1401,
+      "sha256": "634089d9aedee6f0b10b5574936863606a7441f2383c271abb6f60fd2042f669"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingDesignAssets.cpp",
+      "bytes": 11632,
+      "sha256": "89bdfe23f07f9406f2181c73b4232ab9b8a916459de0094d04a2a3dd8ac5b2ee"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingDesigner.cpp",
+      "bytes": 129605,
+      "sha256": "afc7f0dcfb41979667429884ea7ee27aa8ce0b6dc2e4a35164452e610981ceb9"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingDesigner.h",
+      "bytes": 8229,
+      "sha256": "1b6c386dc9693de28e97f91d64baf2219054d4c8e16627f085bde3d479fe51d0"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingEditorLibrary.cpp",
+      "bytes": 20522,
+      "sha256": "e4f24f8c890a871fab6679135095bef3749a40189daab8aa829a5e4e13383b69"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingEditorLibrary.h",
+      "bytes": 7998,
+      "sha256": "3fdde76943d87eb6130e03cac40e8f9ec9e22d0b91770b3a093dbdf3322712a2"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingLabEditor.Build.cs",
+      "bytes": 632,
+      "sha256": "2aa5ef8ce6966097d0664c9c580640d97b93ae76619200be8ee6b527257f6924"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingLabEditorModule.cpp",
+      "bytes": 9081,
+      "sha256": "dc2a448e586547c752c7dcabd1532f8baa57979c3fa398e7aa91320c138af1e2"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingModulePreviewData.cpp",
+      "bytes": 13096,
+      "sha256": "de580bf7986aa9bf959f4d096a732cf48fcddf25bf16c902782ed24905d57bed"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingModulePreviewData.h",
+      "bytes": 1813,
+      "sha256": "5f6657e3706530aa00dce1566cba8d56f148671934d1eaa8a889df4a314c1e14"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingModulePreviewViewport.cpp",
+      "bytes": 4714,
+      "sha256": "1d0780ce9d2713a19de963a034a253c4ea1087f86b1d76e46709a9b886381e8e"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertBuildingModulePreviewViewport.h",
+      "bytes": 1210,
+      "sha256": "26c657bc1cec4ad9d4398f59d0d9def0b026529d1e3acdd470a4fa9424017b63"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertPublicArt.cpp",
+      "bytes": 14825,
+      "sha256": "d255ccd89814e378a5c923a2d08cbb7126454fbaf2b7546a258f65956f3e6c42"
+    },
+    {
+      "path": "Source/DesertBuildingLabEditor/DesertPublicArt.h",
+      "bytes": 424,
+      "sha256": "69c0516c4a9dcc844733955274112d9eac00be6421cc4fdb3919135f5fd8d2fa"
+    }
+  ],
+  "source_matches_compiled_fixture_after_line_ending_normalization": true,
+  "public_preset_assets": 106,
+  "historical_regressions_rerun": false,
+  "engine_tests": [
+    {
+      "report": "native_public_art_test.json",
+      "scope": "UE5.8.4 isolated editor fixture; public art install, relocation, references; no user project touched",
+      "passed": 18,
+      "total": 18,
+      "checks": [
+        {
+          "name": "initial canonical root",
+          "passed": true
+        },
+        {
+          "name": "native first install",
+          "passed": true
+        },
+        {
+          "name": "all 106 package paths present",
+          "passed": true
+        },
+        {
+          "name": "style loaded with real wall",
+          "passed": true
+        },
+        {
+          "name": "style field wall_window",
+          "passed": true
+        },
+        {
+          "name": "style field wall_door",
+          "passed": true
+        },
+        {
+          "name": "style field module_roof_pavilion",
+          "passed": true
+        },
+        {
+          "name": "save managed user-added asset",
+          "passed": true
+        },
+        {
+          "name": "save external design reference",
+          "passed": true
+        },
+        {
+          "name": "native whole kit relocation",
+          "passed": true
+        },
+        {
+          "name": "config root changed",
+          "passed": true
+        },
+        {
+          "name": "all preset assets at new paths",
+          "passed": true
+        },
+        {
+          "name": "managed custom addition moved",
+          "passed": true
+        },
+        {
+          "name": "relocated style loaded",
+          "passed": true
+        },
+        {
+          "name": "external reference still targets moved style",
+          "passed": true
+        },
+        {
+          "name": "canonical style alias resolves",
+          "passed": true
+        },
+        {
+          "name": "repeated native install after relocation",
+          "passed": true
+        },
+        {
+          "name": "no duplicate custom asset created",
+          "passed": true
+        }
+      ],
+      "raw_sha256": "5e20eb4db9945cfcca38e9231eae55c5ea4fc4e85a00f34c582d0068d275c032"
+    },
+    {
+      "report": "native_public_art_restart_test.json",
+      "scope": "UE5.8.4 isolated project restart; missing bundled package repair, collision rejection and second move",
+      "passed": 17,
+      "total": 17,
+      "checks": [
+        {
+          "name": "restart remembered selected root",
+          "passed": true
+        },
+        {
+          "name": "restart loaded moved Style with wall",
+          "passed": true
+        },
+        {
+          "name": "external saved building reference survives restart",
+          "passed": true
+        },
+        {
+          "name": "missing preset really absent at custom root",
+          "passed": true
+        },
+        {
+          "name": "native restore missing bundled asset into configured root",
+          "passed": true
+        },
+        {
+          "name": "reinstalled example Blueprint loaded from selected root",
+          "passed": true
+        },
+        {
+          "name": "restored canonical package alias resolves",
+          "passed": true
+        },
+        {
+          "name": "save new custom asset in current root",
+          "passed": true
+        },
+        {
+          "name": "save deliberate target name collision",
+          "passed": true
+        },
+        {
+          "name": "same name different package rejected",
+          "passed": true
+        },
+        {
+          "name": "collision leaves root and existing asset intact",
+          "passed": true
+        },
+        {
+          "name": "second relocation succeeds",
+          "passed": true
+        },
+        {
+          "name": "old and newly added user assets both moved",
+          "passed": true
+        },
+        {
+          "name": "second relocation saved correct new root",
+          "passed": true
+        },
+        {
+          "name": "canonical style resolves after second move",
+          "passed": true
+        },
+        {
+          "name": "external source still references latest Style",
+          "passed": true
+        },
+        {
+          "name": "repeated install after second move",
+          "passed": true
+        }
+      ],
+      "raw_sha256": "6c055dd8e903b4510e7bc18bd55cc0fbf380cc66476662803a337e83b1a80c82"
+    },
+    {
+      "report": "native_designer_ui_test.json",
+      "scope": "Actual Slate designer API; no physical mouse interaction",
+      "passed": 12,
+      "total": 12,
+      "checks": [
+        {
+          "name": "persisted second directory",
+          "passed": true
+        },
+        {
+          "name": "unrelated destination folder rejected even without name collision",
+          "passed": true
+        },
+        {
+          "name": "unrelated asset and root preserved",
+          "passed": true
+        },
+        {
+          "name": "actual Slate designer opens with relocated sample",
+          "passed": true
+        },
+        {
+          "name": "new draft uses default style from configured root",
+          "passed": true
+        },
+        {
+          "name": "default room wall resolved to custom path",
+          "passed": true
+        },
+        {
+          "name": "select roof pavilion in actual designer",
+          "passed": true
+        },
+        {
+          "name": "actual roof pavilion preview uses formal mesh",
+          "passed": true
+        },
+        {
+          "name": "preview mesh from configured root",
+          "passed": true
+        },
+        {
+          "name": "actual pavilion preview materials resolved to configured resource root",
+          "passed": true
+        },
+        {
+          "name": "original example can still be loaded into designer",
+          "passed": true
+        },
+        {
+          "name": "select formal pavilion preview with example in viewport",
+          "passed": true
+        }
+      ],
+      "raw_sha256": "aeef0e697d4b90535609c76c6488d60dcfa84c792f30582200d6ebab87d71ba0"
+    }
+  ],
+  "windows_offline_installer_checks": {
+    "initial_clean_install_106": true,
+    "conflict_exit": 1,
+    "conflict_preserved": true,
+    "missing_check_exit": 2,
+    "partial_repair_exit": 0,
+    "repeat_exit": 0,
+    "success": true,
+    "scope": "File fixture only, no Unreal asset loading or shader test"
+  },
+  "native_ui_screenshot": {
+    "path": "Docs/Images/ue-public-art-directory-v0.4.9-ui.2.png",
+    "sha256": "ac22e27d5d7cb512760e406047d57738211541862cde3bc8993805109e19b252"
+  },
+  "not_verified": [
+    "UE 5.8.2 rebuild of this exact hotfix",
+    "non-Windows platforms or other engine versions",
+    "physical mouse interactions",
+    "source-control provider-specific checkout behavior",
+    "all possible customized art trees",
+    "runtime gameplay, packaging and performance"
+  ],
+  "scope": "Clean isolated fixture, initial asset copy and load, two native relocations, persistent external reference, missing bundled package restoration, conflict prevention; current actual Slate designer preview. No changes to original PCGStudy project or existing public source assets."
+}

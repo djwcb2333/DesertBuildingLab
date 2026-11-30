@@ -10,14 +10,15 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 @media(max-width:480px){main{padding:22px 16px 44px}table{font-size:12px}td,th{padding:10px 8px}.lead{font-size:16px}pre{padding:12px;font-size:12px}.notice{padding:13px 14px}}
 @media print{.layout{display:block}.sidebar{display:none}main{max-width:none;padding:0;background:white}.chapter{break-before:page}pre{white-space:pre-wrap}a{color:inherit}.table-wrap{overflow:visible}img{max-height:21cm;object-fit:contain}}
 </style></head>
-<body><div class="layout"><aside class="sidebar"><h2>沙漠建筑实验室</h2><p>Desert Building Lab<br>0.4.9-ui.1 · UE 5.8.2</p><nav aria-label="手册目录"><a href="#chapter-overview">01 · 项目介绍与公开版本</a><a href="#chapter-release">02 · 0.4.9 更新与验证</a><a href="#chapter-guide">03 · 操作指南</a><a href="#chapter-logic">04 · 生成逻辑与代码结构</a><a href="#chapter-art">05 · 模型、材质与替换规范</a><a href="#chapter-assets">06 · 保存与项目管理</a><a href="#chapter-changelog">07 · 版本变更记录</a><a href="#chapter-sources">08 · 美术来源与发布范围</a><a href="#chapter-sourceart">09 · 可编辑源资源</a><a href="#chapter-assetlicense">10 · 美术资源许可</a><a href="#chapter-license">11 · MIT License</a></nav><p style="margin-top:24px">本地阅读无需联网。图片及源码链接需要与仓库一起保留。</p></aside>
+<body><div class="layout"><aside class="sidebar"><h2>沙漠建筑实验室</h2><p>Desert Building Lab<br>0.4.9-ui.2 · UE 5.8</p><nav aria-label="手册目录"><a href="#chapter-overview">01 · 项目介绍与公开版本</a><a href="#chapter-hotfix">02 · 0.4.9-ui.2 更新说明</a><a href="#chapter-release">03 · 0.4.9 更新与验证</a><a href="#chapter-guide">04 · 操作指南</a><a href="#chapter-publicart">05 · 公开美术自动安装与迁移</a><a href="#chapter-logic">06 · 生成逻辑与代码结构</a><a href="#chapter-art">07 · 模型、材质与替换规范</a><a href="#chapter-assets">08 · 保存与项目管理</a><a href="#chapter-changelog">09 · 版本变更记录</a><a href="#chapter-sources">10 · 美术来源与发布范围</a><a href="#chapter-sourceart">11 · 可编辑源资源</a><a href="#chapter-assetlicense">12 · 美术资源许可</a><a href="#chapter-license">13 · MIT License</a></nav><p style="margin-top:24px">本地阅读无需联网。图片及源码链接需要与仓库一起保留。</p></aside>
 <main><div id="top" class="eyebrow">PUBLIC EDITION · OFFLINE MANUAL</div><h1>从模块到可编辑建筑</h1><p class="lead">介绍、安装、操作、规则与美术接口，整合为一份可随仓库阅读的中文手册。</p>
-<div class="notice"><p><strong>图像与验证边界：</strong>新增两张 0.4.9 原生 Slate 界面截图，拍摄于 2026-10-09；来自原开发工程，美术外观与公开套件可能不同。另保留两张公开套件 SceneCapture 效果图及三张明确标注版本的历史 UI。0.4.9 的 168/168 项是实际 Slate API 回归；0.4.8 的 869 项与旧版 204/264 项记录属于历史证据，没有在本轮重跑。物理鼠标逐项操作、其他项目安装、角色导航、打包和性能不由这些记录证明。</p></div>
+<div class="notice"><p><strong>图像与验证边界：</strong>0.4.9-ui.2 新增真实 UE5.8.4 独立项目截图和安装、迁移、重启与 Slate 预览专项检查。0.4.9-ui.1 的两张开发工程截图与 168/168 项，以及 0.4.8 的 869 项和旧版 204/264 项属于历史记录，未全量重跑。本次截图使用公开套件；以前的原开发工程美术可能不同。物理鼠标逐项操作、其他系统环境、角色导航、游戏打包和性能没有全面验证。</p></div>
 <section class="chapter" id="chapter-overview"><div class="chapter-number">CHAPTER 01</div><p class="chapter-source">可编辑源：<a href="../README.md">README.md</a></p><h2 id="overview--desert-building-lab-沙漠建筑实验室">Desert Building Lab · 沙漠建筑实验室</h2>
 <p>用于 <strong>Unreal Engine 编辑阶段</strong>的模块化建筑工具。先选择房间、楼梯、篷布、屋顶和装饰组合，在独立三维视口里点击格子搭建，再保存为可重复使用、可继续修改的建筑素材。</p>
 <p>这套工具从风格化沙漠建筑的制作需求出发：艺术家负责模块造型与材质，插件负责邻接、承托、通路、占用、保存和实例同步。同一套生成逻辑可以接入不同的模型与材质。</p>
 <p><strong>最初灵感来源：</strong><a href="https://oskarstalberg.com/" rel="noopener noreferrer">Oskar Stålberg</a> 的交互房屋实验 <a href="https://oskarstalberg.com/game/house/index.html" rel="noopener noreferrer">Brick Block</a>（原始 <code>house</code> 页面）。本项目受到“点击增减单元格、邻接结果随布局自动更新”的操作方式启发，再针对 Unreal 编辑阶段的场景制作扩展支撑、楼梯、附件和资产管理。当前 Unreal 插件与模块规则由本项目独立编写，公开仓库未移植或收录原作代码与美术资源。</p>
-<p>当前版本：<code>0.4.9-ui.1</code>。开发与实际编译验证环境：<strong>Unreal Engine 5.8.2 / Windows 64 位</strong>。这是持续迭代的实验工具，当前未建立其他引擎版本兼容矩阵。它属于规则驱动的编辑期 PCG，使用自定义 C++／Slate 设计器，并非 Unreal PCG Graph。</p>
+<p>当前版本：<code>0.4.9-ui.2</code>。历史开发环境为 <strong>Unreal Engine 5.8.2 / Windows 64 位</strong>，本次资源安装修复针对 UE 5.8 系列。其他引擎、系统及项目配置没有完整兼容矩阵。它属于规则驱动的编辑期 PCG，使用自定义 C++／Slate 设计器，并非 Unreal PCG Graph。</p>
+<p><strong>0.4.9-ui.2：公开美术自动安装与目录迁移。</strong> 完整下载仓库并编译后，第一次打开设计器会把公开预设安装到项目 Content；在右栏的“公开预设美术目录”可以选择项目内新目录，移动已有预设及该目录内新增的资源。详见<a href="#chapter-publicart">公开美术安装与迁移</a>。</p>
 <p>本次累积更新包含相邻楼层楼梯、独立屋顶点缀和上层门槛，以及设计器分区、三种编辑模式和自动支柱恢复。详见<a href="#chapter-changelog">更新记录</a>与<a href="#chapter-release">0.4.9 发布说明</a>。连续墙段与 Houdini 仍是评估方向，本次未实施。</p>
 <p><img src="Images/public-kit-hero.png" alt="使用公开套件组合的建筑" loading="lazy"></p>
 <p>上图由公开套件在 Unreal 中实际生成并通过 SceneCapture 渲染。它展示了房间、支撑楼梯、屋顶棚亭、墙冠和篷布组合；不是设计器界面截图。制作该图的脚本见 <a href="../Tools/render_example.py">Tools/render_example.py</a>，不会保存或改写 Unreal 的建筑素材。</p>
@@ -69,7 +70,7 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
       └─ Docs/</code></pre>
 <p>使用源码版需要项目能够编译 C++ 插件。重新生成项目文件、编译项目的 Editor 目标后，在虚幻中启用 <strong>Desert Building Lab</strong>。打开菜单 <strong>工具 → 沙漠建筑工具 → 打开建筑设计器（点击格子搭建）</strong>。完整步骤和无默认美术资源时的配置见<a href="#chapter-guide">操作指南</a>。</p>
 <p>仓库同时提供可选的 <strong>ExampleHouse 建筑样例</strong>与可编辑美术源：52 件模型 FBX、31 张自制／AI 辅助 PNG。运行样例使用 106 件 Unreal 资产，包括 Design、Style、BP 和 103 件美术依赖。公开版木纹采用本项目自制贴图，替换了开发环境中比较过的 Adobe 材质；它的木纹外观与私有开发版有所不同。</p>
-<p>安装样例时，先关闭编辑器，将仓库的 <code>Examples/Content/DesertBuildingLabOpenSource</code> 整个文件夹复制到项目的 <code>Content/DesertBuildingLabOpenSource</code>，保留内部包层级和名称。打开项目后，在设计器的 Style 选择器中载入 <code>DA_ExampleHouse_Style</code>，或将 <code>Buildings/ExampleHouse/Blueprints/BP_ExampleHouse</code> 拖入关卡。样例详细路径见 <a href="../Examples/manifest.json">Examples/manifest.json</a> 和<a href="#guide--2-安装可选建筑样例">操作指南</a>。它是可选的项目 Content，插件源码没有强绑定这套美术。</p>
+<p>0.4.9-ui.2 首次打开设计器自动安装样例到 <code>Content/DesertBuildingLabOpenSource</code> 并读取公开 Style。不覆盖现有资产；如果尚未成功，可在右栏使用“安装 / 检查”。旧版仍可手工复制整个样例文件夹并选择 <code>DA_ExampleHouse_Style</code>。样例内容见 <a href="../Examples/manifest.json">Examples/manifest.json</a>，操作见<a href="#chapter-publicart">公开美术安装与迁移</a>。插件仍支持自定义 Style。</p>
 <p>仓库中的美术文件以 <code>ASSET_LICENSE.md</code> 为准，代码、文档和本项目公开资源按 MIT 许可声明；AI 辅助贴图已标注制作方式。原开发环境中使用过的第三方下载资产不随公开版再分发。也可以使用自己的 <code>DesertBuildingStyle</code> 和美术资源。</p>
 <h3 id="overview--保存后是什么">保存后是什么</h3>
 <p>例如选择 <code>Content/MyVillage</code>，命名 <code>House01</code>：</p>
@@ -87,13 +88,14 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <p><code>DA_House01</code> 记录制作输入；<code>DA_House01_Style</code> 记录模型与材质槽；<code>BP_House01</code> 是拖入关卡的可编辑对象。这里保存的建筑仍需要插件的运行时类型。分类收纳不是把整栋建筑合并成一件静态网格。</p>
 <h3 id="overview--验证范围">验证范围</h3>
 <div class="table-wrap"><table><thead><tr><th>版本／范围</th><th>实际检查</th></tr></thead><tbody>
-<tr><td>0.4.9-ui.1 本轮</td><td>UE5.8.2 Editor 实际编译成功、源码同步；真实 Slate 设计器 API <strong>168/168</strong>：支柱开关、四角柱链、三模式、原位点缀编辑、草稿撤销边界、保存再载入及真实关卡承托射线；两张原生 Slate 截图</td></tr>
+<tr><td>0.4.9-ui.2 本次专项</td><td>UE5.8.4／Win64 Editor 编译成功；干净隔离项目内安装、真实目录迁移和重启检查，实际 Slate 正式网格与材质引用验证。见<a href="Verification_0.4.9-ui.2.json">专项验证</a></td></tr>
+<tr><td>0.4.9-ui.1 历史</td><td>UE5.8.2 Editor 实际编译成功、源码同步；真实 Slate 设计器 API <strong>168/168</strong>：支柱开关、四角柱链、三模式、原位点缀编辑、草稿撤销边界、保存再载入及真实关卡承托射线；两张原生 Slate 截图</td></tr>
 <tr><td>0.4.8-stairs.1 历史</td><td>楼梯 <strong>250/250</strong>、门槛 <strong>491/491</strong>、点缀 <strong>128/128</strong>，合计历史 <strong>869</strong> 项；本轮未声明重跑</td></tr>
 <tr><td>0.4.7-assets.1 原开发配置历史</td><td>保存流程 <strong>264/264</strong>：分类目录、引用、材质替换、同根复用、跨根复制、冲突拒绝、旧数据、保存重开与实例同步</td></tr>
 <tr><td>0.4.7-assets.1 公开 ExampleHouse 历史</td><td><strong>204/204</strong> 项示例生成与资源检查；103件美术依赖、30张实际使用贴图、六张自制木材替代、导入记录和私有路径检查；本次未重新生成样例</td></tr>
 </tbody></table></div>
-<p><a href="Verification_0.4.9-ui.1.json">本次验证摘要与源码哈希</a>。不同版本数字不能相加称为本轮全流程测试。Slate API不是物理鼠标操作；保存再载入不等于磁盘卸载／编辑器重启；原生射线与胶囊扫描不等于实际角色行走。</p>
-<p>未验证新项目完整接入、PIE CharacterMovement、NavMesh、最终游戏打包、性能、其他引擎版本及最终美术接受。换用资源后仍需检查拼接、洞口、碰撞与楼梯，详细边界见<a href="#chapter-release">发布说明</a>。</p>
+<p><a href="Verification_0.4.9-ui.2.json">0.4.9-ui.2 专项验证摘要与源码哈希</a> · <a href="Verification_0.4.9-ui.1.json">0.4.9-ui.1 历史验证</a>。不同版本数字不能相加称为本轮全流程测试。Slate API不是物理鼠标操作；原生射线与胶囊扫描不等于实际角色行走。</p>
+<p>未验证所有实际项目环境、PIE CharacterMovement、NavMesh、最终游戏打包、性能、其他操作系统及美术接受。换用资源后仍需检查拼接、洞口、碰撞与楼梯，详细边界见<a href="#chapter-hotfix">新版发布说明</a>。</p>
 <h3 id="overview--开发结构">开发结构</h3>
 <ul>
 <li><code>Source/DesertBuildingLab</code>：建筑数据、规则、实例组件、分层和淡化接口。</li>
@@ -104,7 +106,21 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 </ul>
 <p><img src="Images/public-kit-canopies.png" alt="四种篷布支架组合" loading="lazy"></p>
 <p>四种棚架使用同一套红金布料材质，由模型轮廓、布面松垂和前沿形状区分。模型与材质可替换，放置规则保持由插件处理。</p>
-<p>提交问题时，请提供引擎版本、使用的模块、操作步骤、截图，以及界面下方的规则提示。修改规则时，优先让悬浮预览和确认放置继续共用同一套求解结果；修改美术时，优先保护模块连接面和洞口净尺寸。</p></section><section class="chapter" id="chapter-release"><div class="chapter-number">CHAPTER 02</div><p class="chapter-source">可编辑源：<a href="ReleaseNotes_0.4.9-ui.1.md">Docs/ReleaseNotes_0.4.9-ui.1.md</a></p><h2 id="release--沙漠建筑实验室-049-ui1">沙漠建筑实验室 0.4.9-ui.1</h2>
+<p>提交问题时，请提供引擎版本、使用的模块、操作步骤、截图，以及界面下方的规则提示。修改规则时，优先让悬浮预览和确认放置继续共用同一套求解结果；修改美术时，优先保护模块连接面和洞口净尺寸。</p></section><section class="chapter" id="chapter-hotfix"><div class="chapter-number">CHAPTER 02</div><p class="chapter-source">可编辑源：<a href="ReleaseNotes_0.4.9-ui.2.md">Docs/ReleaseNotes_0.4.9-ui.2.md</a></p><h2 id="hotfix--沙漠建筑实验室-v049-ui2-公开美术自动安装与目录迁移">沙漠建筑实验室 v0.4.9-ui.2 · 公开美术自动安装与目录迁移</h2>
+<p>解决同事从 GitHub 同步插件后，模块卡片显示“配方／未配置”、建筑退回白模的问题。此前公开样例存在于仓库 Examples 中，却没有被自动安装到 Unreal 项目 Content，默认 Style 搜索也未包含公开套件。</p>
+<h3 id="hotfix--使用方式">使用方式</h3>
+<ul>
+<li>完整下载或更新仓库，保留 Examples，安装在项目 Plugins/DesertBuildingLab 后重新编译 Editor 目标。</li>
+<li>首次打开建筑设计器，自动安装公开预设（当前106项）并选择可用默认 Style；现有私有开发套件和自定义 Style 仍可使用。</li>
+<li>右栏新增“公开预设美术目录（Content 内）”，可以安装／检查或输入新目录后迁移。Unreal AssetTools 移动整棵管理目录并维护已有引用；项目级设置存入 Config/DesertBuildingLab.ini。</li>
+<li>以后添加到该管理目录的美术资产也会随整目录迁移。新增或缺失公开预设补装到当前配置目录，不覆盖同名已有资产。</li>
+<li>目标必须为独立空目录（或仅存在兼容重定向），有实际资产时拒绝，不吞并无关项目资源。保留供原路径引用的重定向；失败时保留待恢复迁移记录。</li>
+<li>首次加载的模型编译完成后，独立模块预览自动刷新。可继续使用原来编辑、保存和构建流程。</li>
+</ul>
+<p>团队变更美术目录后，请同步新的 Content、旧路径的重定向及项目 Config，不能只提交插件源码。用于每栋建筑独立保存的资源组若在管理目录外，保留原位。第三方开发资产未加入公开发布。</p>
+<p><a href="#chapter-publicart" rel="noopener noreferrer">安装与迁移完整指南</a> · <a href="#top" rel="noopener noreferrer">离线图文手册</a> · <a href="Verification_0.4.9-ui.2.json" rel="noopener noreferrer">专项验证记录</a></p>
+<p>验证环境为 Windows 64 位 / UE5.8.4。历史 UE5.8.2 的 168 项设计器、0.4.8结构专项与0.4.7公开样例检查不在本次全量重跑范围；尚未建立所有引擎版本及操作系统兼容矩阵。</p>
+<p>本轮通过：Editor 编译、首次安装与迁移 18/18、重启补装与第二次迁移 17/17、真实 Slate 设计器默认 Style/正式网格/材质引用与目录保护 12/12。另有 Windows 离线安装脚本的缺失文件补齐、重复执行和不覆盖修改文件检查。Slate 测试使用原生 API，未声称物理鼠标全覆盖。</p></section><section class="chapter" id="chapter-release"><div class="chapter-number">CHAPTER 03</div><p class="chapter-source">可编辑源：<a href="ReleaseNotes_0.4.9-ui.1.md">Docs/ReleaseNotes_0.4.9-ui.1.md</a></p><h2 id="release--沙漠建筑实验室-049-ui1">沙漠建筑实验室 0.4.9-ui.1</h2>
 <p>面向Unreal <strong>编辑阶段</strong>的规则驱动模块化建筑工具：选择模型组合，在网格预览中搭建，再保存可持续修改的Design／Style／Blueprint。C++／Slate设计器处理邻接、承托、占用、通路与保存，美术可替换；不是玩家局内建造系统，也不是UE PCG Graph。</p>
 <p>本次累积收录0.4.8-stairs.1功能，重点修复自动支柱设置不明显、新草稿继承关闭状态，整理设计器操作。实际编译环境为 <strong>UE5.8.2／Win64</strong>。代码、文档和公开资源按<a href="#chapter-license" rel="noopener noreferrer">MIT许可</a>与<a href="#chapter-assetlicense" rel="noopener noreferrer">美术许可</a>使用；AI辅助范围和第三方排除项见<a href="#chapter-sources" rel="noopener noreferrer">来源说明</a>。</p>
 <h3 id="release--049设计器与自动支柱">0.4.9：设计器与自动支柱</h3>
@@ -144,8 +160,8 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 </tbody></table></div>
 <p><a href="Verification_0.4.9-ui.1.json" rel="noopener noreferrer">本次验证摘要与31份源码哈希</a>。0.4.8三组合计869，<strong>本轮未声明重跑</strong>；0.4.7的264保存／204样例也是历史范围，不相加称为0.4.9全流程通过。</p>
 <p>未验证物理鼠标逐项操作、0.4.9磁盘卸载／编辑器重启持久性、PIE CharacterMovement／实际角色尺寸、NavMesh、最终游戏打包、性能、新项目完整接入、其他引擎版本与最终美术接受。原生胶囊扫描不是角色实走，截图不是操作覆盖。</p>
-<p><a href="#chapter-guide" rel="noopener noreferrer">操作指南</a> · <a href="#chapter-logic" rel="noopener noreferrer">生成逻辑</a> · <a href="#chapter-art" rel="noopener noreferrer">美术接入</a> · <a href="#chapter-assets" rel="noopener noreferrer">资源管理</a> · <a href="#top" rel="noopener noreferrer">离线手册</a></p></section><section class="chapter" id="chapter-guide"><div class="chapter-number">CHAPTER 03</div><p class="chapter-source">可编辑源：<a href="GettingStarted.md">Docs/GettingStarted.md</a></p><h2 id="guide--操作指南从安装到一栋可修改的建筑">操作指南：从安装到一栋可修改的建筑</h2>
-<p>本文对应 <code>0.4.9-ui.1</code>，包含0.4.8相邻层楼梯、点缀与门槛修复。先完成一栋小建筑，再增加附件和美术细节，会更容易判断是哪一项规则阻止了放置。</p>
+<p><a href="#chapter-guide" rel="noopener noreferrer">操作指南</a> · <a href="#chapter-logic" rel="noopener noreferrer">生成逻辑</a> · <a href="#chapter-art" rel="noopener noreferrer">美术接入</a> · <a href="#chapter-assets" rel="noopener noreferrer">资源管理</a> · <a href="#top" rel="noopener noreferrer">离线手册</a></p></section><section class="chapter" id="chapter-guide"><div class="chapter-number">CHAPTER 04</div><p class="chapter-source">可编辑源：<a href="GettingStarted.md">Docs/GettingStarted.md</a></p><h2 id="guide--操作指南从安装到一栋可修改的建筑">操作指南：从安装到一栋可修改的建筑</h2>
+<p>本文对应 <code>0.4.9-ui.2</code>，包含0.4.8相邻层楼梯、点缀与门槛修复，以及自动安装与迁移公开美术。先完成一栋小建筑，再增加附件和美术细节，会更容易判断是哪一项规则阻止了放置。</p>
 <h3 id="guide--1-安装到已有项目">1. 安装到已有项目</h3>
 <ol>
 <li>保存项目和当前关卡，关闭虚幻编辑器。</li>
@@ -158,6 +174,8 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 </ol>
 <p>源码文件、插件名和两份模块目录应保持一致。新项目接入尚未在每种项目配置上完成验收；出现模块加载失败时，先看编译输出里的第一条实际错误，再检查目录是否多套了一层。</p>
 <h3 id="guide--2-安装可选建筑样例">2. 安装可选建筑样例</h3>
+<p><strong>0.4.9-ui.2：</strong> 保留完整仓库的 Examples 文件夹，首次打开建筑设计器自动安装并选择默认美术。右栏“公开预设美术目录”显示项目路径，可点击“安装 / 检查”补齐缺失资源，输入新路径并点击“迁移到此目录”。不要用资源管理器移动已安装的 Unreal 资产。具体同步、冲突和恢复说明见<a href="#chapter-publicart">公开美术安装与迁移</a>。</p>
+<p>下面的手动复制方式主要适用于 0.4.9-ui.1 及更早版本，或自动安装确实未完成、且尚未自定义目录的情况。</p>
 <p>仓库中的 <code>Examples</code> 是项目 Content，不是插件默认 Content。它包含一栋可编辑的 ExampleHouse、完整 Style 和局部化美术依赖；源码工具也可以只使用你自己的资源。</p>
 <ol>
 <li>按第 1 节装好并编译插件，关闭虚幻编辑器。</li>
@@ -272,6 +290,8 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <p>同一管理目录的变体通常共用 <code>Resources</code> 中的美术资源。若只希望一个变体换颜色，先复制材质实例，在那个变体的 Style 中改引用。修改材质后应先保存材质，摆放后应保存关卡；保存建筑并不替代这两步。</p>
 <h3 id="guide--11-常见情况">11. 常见情况</h3>
 <div class="table-wrap"><table><thead><tr><th>情况</th><th>先检查什么</th></tr></thead><tbody>
+<tr><td>全部模块显示配方／未配置或白模</td><td>新版右栏“公开预设美术目录 → 安装 / 检查”；确认完整仓库及当前 Style。已保存的白模草稿可载入默认美术且保留布局</td></tr>
+<tr><td>已安装正式模型但小预览暂时空白</td><td>等待网格编译完成，预览会自动刷新；若仍为空，查看资源状态与 Output Log</td></tr>
 <tr><td>悬空房间不生柱</td><td>右侧建筑规则是否关闭；点恢复按钮，再检查四角承托</td></tr>
 <tr><td>参数改到旧块</td><td>是否标“正在编辑”；切“放置”清选择，再设下次默认</td></tr>
 <tr><td>高层楼梯拒绝</td><td>目标表面Z、下层跑道／平台／入口80 cm的连续承托、头顶与出口</td></tr>
@@ -286,7 +306,34 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <tr><td>重开后材质改动消失</td><td>材质窗口是否单独保存；建筑保存不会自动写盘所有已修改材质</td></tr>
 <tr><td>顶部楼层淡化，地基仍显示</td><td>这是结构分组的预期；地基不参与楼层淡化</td></tr>
 </tbody></table></div>
-<p>本轮实际编译与168/168项Slate API回归，不是物理鼠标测试，保存再载入不等于磁盘卸载或重启。历史0.4.8的869项本轮未声明重跑；0.4.7的204项样例与264项保存仍属各自历史范围。新项目、角色／导航、打包、性能和最终美术需另验收，见<a href="#chapter-release">发布说明</a>。</p></section><section class="chapter" id="chapter-logic"><div class="chapter-number">CHAPTER 04</div><p class="chapter-source">可编辑源：<a href="GenerationLogic.md">Docs/GenerationLogic.md</a></p><h2 id="logic--生成逻辑与代码结构">生成逻辑与代码结构</h2>
+<p>0.4.9-ui.1 历史编译与168/168项Slate API回归，不是物理鼠标测试，保存再载入不等于磁盘卸载或重启。历史0.4.8的869项与0.4.7的204项样例、264项保存均属各自历史范围。0.4.9-ui.2 的专项安装和迁移检查见<a href="#chapter-publicart">安装说明</a>。</p></section><section class="chapter" id="chapter-publicart"><div class="chapter-number">CHAPTER 05</div><p class="chapter-source">可编辑源：<a href="PublicArtInstallation.md">Docs/PublicArtInstallation.md</a></p><h2 id="publicart--公开美术安装与迁移049-ui2">公开美术安装与迁移（0.4.9-ui.2）</h2>
+<h3 id="publicart--为什么同事看到白模">为什么同事看到白模？</h3>
+<p>0.4.9-ui.1 公开仓库的美术文件位于插件内的 <code>Examples/Content</code>，不是 Unreal 项目直接挂载的 Content。旧默认 Style 加载器只查找私有开发版和早期教学资源的固定路径。如果只同步源码，左侧会显示“配方／未配置”，大视口会使用基础程序模型。这不代表房间生成器失效。</p>
+<h3 id="publicart--新项目首次使用">新项目首次使用</h3>
+<ol>
+<li>保留整个仓库，包括 <code>Examples</code>，安装到项目 <code>Plugins/DesertBuildingLab</code>，正常编译项目 Editor 目标。</li>
+<li>打开 Unreal 的“工具 → 沙漠建筑工具 → 打开建筑设计器”。插件首次从公开清单安装 106 项预设资源到 <code>Content/DesertBuildingLabOpenSource</code>，并扫描 Unreal 资产注册表；完整包已有开发美术 Style 时仍可使用原风格。</li>
+<li>等材质编译完成。在右栏查看“公开预设美术目录”与安装状态。左侧应出现正式资源，而不只是“配方／未配置”。如果当前保存的旧草稿没有 Style，选择“载入已安装的默认美术”恢复；该操作保留布局，只有保存草稿后才更新建筑素材。</li>
+</ol>
+<p><img src="Images/ue-public-art-directory-v0.4.9-ui.2.png" alt="实际设计器内的自定义公开美术目录与正式模型缩略图" loading="lazy"></p>
+<p>上图是 2026-12-01 在独立 UE5.8.4 测试夹具中实际捕获的界面，目录经过两次原生迁移；右侧安装状态与左侧正式模块预览均来自真实 Slate。截图不代表物理鼠标全面验收或最终美术评审。</p>
+<p>首次安装不需要手动寻找 FBX、材质或贴图。公开资源仍为原有公开套件，不包含开发时使用的第三方商业资源。</p>
+<h3 id="publicart--自定义位置与移动已安装资源">自定义位置与移动已安装资源</h3>
+<p>右栏的目录输入支持项目 Content 内的 Unreal 包路径，例如输入 <code>/Game/Art/DesertBuildings</code> 对应 <code>Content/Art/DesertBuildings</code>。</p>
+<ol>
+<li>保存涉及建筑与美术资产的修改，确保项目文件可写；若团队使用 Git／Perforce，应协调同一资源目录的修改。</li>
+<li>输入一个独立的空目录，点击“迁移到此目录”并确认。目标不能是 <code>/Game</code> 本身，也不能与当前或默认内容目录互相嵌套。目标中有其他实际资产或不兼容的同名文件就拒绝，避免把无关资产纳入未来的整目录移动。</li>
+<li>插件用 AssetTools 组织资产移动，迁移该管理目录中的预设、材质、贴图、建筑示例以及创建在该目录内的附加资产，保留子目录结构。目录之外独立保存的建筑资源保持原位，其现有引用由 Unreal 的迁移过程维护；不移动整个项目。</li>
+<li>成功后，<code>Config/DesertBuildingLab.ini</code> 保存项目级路径。新草稿读取此处的 Style；后续新增的预设源首先安装到原始包路径，再迁往当前目录。已有同名项目资源不自动用原包替换，避免覆盖艺术家编辑。</li>
+<li>迁移后把新旧 Content 中的改动（包含删除的原文件和重定向）、<code>Config/DesertBuildingLab.ini</code> 与插件版本一并提交团队版本控制。未同步 Content 或设置的同事不能假定目录变更已生效。不要删除仍用于兼容原始包路径的重定向；插件需要这些路径解析后续预设的引用。</li>
+</ol>
+<p>若 AssetTools 因文件权限或版本控制发生部分迁移，界面会报告，项目配置保留待恢复的目标。处理失败条件后点击“安装 / 检查”继续；不要手工删除已移动的资产。确认迁移结果并保存 Unreal 提示的相关关卡和资产。目录迁移不是个人偏好，而是项目级资产位置变更。</p>
+<h3 id="publicart--旧版与手动恢复">旧版与手动恢复</h3>
+<p>旧 <code>0.4.9-ui.1</code> 可以关闭 Unreal，把 <code>Examples/Content/DesertBuildingLabOpenSource</code> 完整复制到项目 <code>Content</code>，重新打开后在高级 Style 选择器中选择 <code>DA_ExampleHouse_Style</code>。Windows 也可运行插件根目录的 <a href="../Install-PublicArt.cmd">Install-PublicArt.cmd</a>（其 <a href="../Install-PublicArt.ps1">PowerShell 文件</a> 会核对全部源文件 SHA256，不覆盖修改过的目标文件）。这个脚本仅用于默认目录的离线安装，不负责已经自定义迁移后的路径；新版请优先使用设计器内安装检查。</p>
+<p>自动安装验证源清单、文件大小、复制结果和注册的包路径，离线脚本还可做 SHA256 对照。若个别网格或材质仍异常，请查看 Output Log 中的首条缺少包／材质编译错误，确认引擎版本、插件完整下载、项目设置的 Content 路径和当前 Style。</p>
+<h3 id="publicart--验证范围">验证范围</h3>
+<p>历史 0.4.9-ui.1 的 168 项设计器测试没有在本次全量重跑。此版本针对公开资源首次安装、目录迁移和引用检查；其他系统以及不同 Unreal 大小版本仍需项目实际验收。使用源码需具备对应引擎编译环境。</p>
+<p>实际 UE5.8.4 / Win64 Editor 编译成功。专项回归包括空 Content 安装真实 106 项、附加资产迁移、重启后外部建筑引用、缺失预设补装、冲突拒绝、第二次迁移、实际 Slate 新建草稿与模型／材质预览。逐项验证及本次源码哈希见<a href="Verification_0.4.9-ui.2.json">专项验证摘要</a>。</p></section><section class="chapter" id="chapter-logic"><div class="chapter-number">CHAPTER 06</div><p class="chapter-source">可编辑源：<a href="GenerationLogic.md">Docs/GenerationLogic.md</a></p><h2 id="logic--生成逻辑与代码结构">生成逻辑与代码结构</h2>
 <p>本文对应 <code>0.4.9-ui.1</code>，说明当前实现如何把“有意义的建筑块”转成实例几何。修改规则时，应同时保护编辑预览、最终生成、保存重开和关联实例，而不只是让一个示例看起来正确。</p>
 <p>最初的交互灵感来自 <a href="https://oskarstalberg.com/game/house/index.html" rel="noopener noreferrer">Oskar Stålberg 的 Brick Block</a>（<code>house</code> 页面）：通过增减格子搭建房屋，并让邻接外观随输入更新。以下承托、占用、门窗、楼梯、组合块及保存规则是本项目面向 Unreal 场景制作编写的独立实现，未移植或收录原作代码与资源；本章描述的是本插件的实现，不推断原网页使用的底层算法。<a href="https://oskarstalberg.com/" rel="noopener noreferrer">作者官网</a>。</p>
 <h3 id="logic--制作输入和输出">制作输入和输出</h3>
@@ -382,8 +429,8 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <tr><td><a href="../Source/DesertBuildingLabEditor/DesertBuildingDesignAssets.cpp">DesertBuildingDesignAssets.cpp</a></td><td>Design／Style／BP 保存与同步</td></tr>
 <tr><td><a href="../Source/DesertBuildingLabEditor/DesertBuildingAssetCollection.cpp">DesertBuildingAssetCollection.cpp</a></td><td>美术依赖闭包、分类复制、引用重映射</td></tr>
 </tbody></table></div>
-<p>扩展新组合块时，至少检查类型定义、Style 槽、尺寸／原点合同、占用、承托、预览配方、组件归层、碰撞、保存与重开。增加公开字段应给旧资产稳定默认值；不要把新组件插入旧楼层模板序列中导致已有下标改变。</p></section><section class="chapter" id="chapter-art"><div class="chapter-number">CHAPTER 05</div><p class="chapter-source">可编辑源：<a href="AssetIntegration.md">Docs/AssetIntegration.md</a></p><h2 id="art--模型材质与槽位接入规范">模型、材质与槽位接入规范</h2>
-<p>本文对应 <code>0.4.9-ui.1</code>，本轮沿用公开模型、材质与来源范围。插件将生成规则和美术配置分开。<code>DesertBuildingStyle</code> 负责把模型与材质接到具体角色，模型作者负责真实造型、洞口、UV 和碰撞。修改外观不应靠破坏连接面或随机移动全部顶点完成。</p>
+<p>扩展新组合块时，至少检查类型定义、Style 槽、尺寸／原点合同、占用、承托、预览配方、组件归层、碰撞、保存与重开。增加公开字段应给旧资产稳定默认值；不要把新组件插入旧楼层模板序列中导致已有下标改变。</p></section><section class="chapter" id="chapter-art"><div class="chapter-number">CHAPTER 07</div><p class="chapter-source">可编辑源：<a href="AssetIntegration.md">Docs/AssetIntegration.md</a></p><h2 id="art--模型材质与槽位接入规范">模型、材质与槽位接入规范</h2>
+<p>本文的资产合同沿用 <code>0.4.9-ui.1</code>，在 <code>0.4.9-ui.2</code> 继续适用；新增公开资源自动安装与目录迁移，见<a href="#chapter-publicart">安装说明</a>。插件将生成规则和美术配置分开。<code>DesertBuildingStyle</code> 负责把模型与材质接到具体角色，模型作者负责真实造型、洞口、UV 和碰撞。修改外观不应靠破坏连接面或随机移动全部顶点完成。</p>
 <p>仓库已经提供一套可选样例和 52 件模型 FBX、31 张自制／AI 辅助贴图源，见 <a href="#chapter-sourceart">SourceArt</a>。它们可用于了解尺寸与替换规则；安装现成 Unreal 样例不需要先导入这些 FBX。运行样例的 30 张实际贴图与技术源数量不同，例如 Height 可以作为制作源而不被默认材质引用。</p>
 <p>公开版六张木材／端面通道使用本项目自制替代，材质角色与生成合同不变，外观与私有开发版不同。代码与本项目公开资源按 MIT 声明，AI 制作范围及未分发第三方资源见<a href="#chapter-sources">美术来源与发布范围</a>。</p>
 <h3 id="art--推荐的制作顺序">推荐的制作顺序</h3>
@@ -493,7 +540,7 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <li>☐ 上部全部材质支持所需淡化；地基保持独立。</li>
 <li>☐ 保存建筑、保存材质、保存关卡，重新打开后仍一致。</li>
 </ul>
-<p>所有导入资源都要有自己的使用／再分发许可。自动复制到项目管理目录不改变第三方资产许可，公开源码库也不因此包含开发机上用过的全部商业资源。</p></section><section class="chapter" id="chapter-assets"><div class="chapter-number">CHAPTER 06</div><p class="chapter-source">可编辑源：<a href="AssetOrganization.md">Docs/AssetOrganization.md</a></p><h2 id="assets--资产保存与项目管理">资产保存与项目管理</h2>
+<p>所有导入资源都要有自己的使用／再分发许可。自动复制到项目管理目录不改变第三方资产许可，公开源码库也不因此包含开发机上用过的全部商业资源。</p></section><section class="chapter" id="chapter-assets"><div class="chapter-number">CHAPTER 08</div><p class="chapter-source">可编辑源：<a href="AssetOrganization.md">Docs/AssetOrganization.md</a></p><h2 id="assets--资产保存与项目管理">资产保存与项目管理</h2>
 <p>自 <code>0.4.7-assets.1</code> 建立的收纳格式在 <code>0.4.9-ui.1</code> 沿用：新建保存以用户选择的 <strong>Content 文件夹</strong>为管理根目录。工具自动在该目录内整理建筑管理资产与美术依赖。本文的 <code>MyVillage</code> 是示例名称，可以换成项目自己的目录。</p>
 <h3 id="assets--一次保存创建哪些文件">一次保存创建哪些文件</h3>
 <p>在设计器点击“另存变体…”，选 <code>Content/MyVillage</code>，输入 <code>House01</code>：</p>
@@ -559,7 +606,17 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <tr><td>0.4.7公开样例历史</td><td>ExampleHouse204/204</td><td>3管理＋103美术＝106资产，30实际贴图、六张自制木材替代</td></tr>
 </tbody></table></div>
 <p>公开路径与哈希见<a href="../Examples/manifest.json">样例清单</a>。本次未重新生成样例或更换其美术。</p>
-<p>各组范围不同。0.4.9保存再载入不覆盖磁盘卸载／编辑器重启；Slate API不是物理鼠标，原生胶囊扫描不是角色行走。新项目完整接入、GUI人工操作、PIE／导航、打包、性能和最终美术未因此证明，见<a href="Verification_0.4.9-ui.1.json">本次验证摘要</a>和<a href="#chapter-release">发布说明</a>。</p></section><section class="chapter" id="chapter-changelog"><div class="chapter-number">CHAPTER 07</div><p class="chapter-source">可编辑源：<a href="CHANGELOG.md">Docs/CHANGELOG.md</a></p><h2 id="changelog--版本更新记录">版本更新记录</h2>
+<p>各组范围不同。0.4.9保存再载入不覆盖磁盘卸载／编辑器重启；Slate API不是物理鼠标，原生胶囊扫描不是角色行走。新项目完整接入、GUI人工操作、PIE／导航、打包、性能和最终美术未因此证明，见<a href="Verification_0.4.9-ui.1.json">本次验证摘要</a>和<a href="#chapter-release">发布说明</a>。</p></section><section class="chapter" id="chapter-changelog"><div class="chapter-number">CHAPTER 09</div><p class="chapter-source">可编辑源：<a href="CHANGELOG.md">Docs/CHANGELOG.md</a></p><h2 id="changelog--版本更新记录">版本更新记录</h2>
+<h3 id="changelog--049-ui2-2026-12-01">0.4.9-ui.2 · 2026-12-01</h3>
+<ul>
+<li>修复 GitHub 源码版首次打开时只寻找开发版 Style、公开模型和材质未配置的问题。</li>
+<li>自动从完整仓库 Examples 安装公开套件到项目 Content；现有项目文件不覆盖。</li>
+<li>右栏增加公开预设资源目录、安装检查、目录迁移和状态提示。UE AssetTools 移动整棵管理目录的资产、保存路径配置、保留旧包引用；目标同名冲突拒绝，迁移中断保留待恢复状态。</li>
+<li>通过版本内置的预设源补齐缺失的新增资源，不自动覆盖同路径既有项目资产。</li>
+<li>首次安装后，普通模块与屋顶点缀小预览均等待所需网格完成编译并自动刷新。</li>
+<li>独立插件编译所需的旧交互蓝图属性分类补全。未改变原建筑生成规则或公开美术内容。</li>
+</ul>
+<p>详见<a href="#chapter-publicart">公开美术安装与迁移</a>。</p>
 <h3 id="changelog--049-ui1-2026-10-09">0.4.9-ui.1 · 2026-10-09</h3>
 <p>本次公开更新累积收录0.4.8结构与点缀功能。0.4.8检查是历史证据，不冒充本轮重跑。实际编译环境仍为UE5.8.2／Win64。</p>
 <h4 id="changelog--新增与调整">新增与调整</h4>
@@ -587,7 +644,7 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <li>所选管理根目录下<code>Buildings/Resources</code>分类收纳；同根共享、异根复制，旧格式原位更新。</li>
 <li>可选ExampleHouse与可编辑资源源文件、中文说明和离线手册。公开木纹自制替代，许可与AI范围保留来源说明。</li>
 </ul>
-<p>历史保存 <strong>264/264</strong>、公开样例 <strong>204/204</strong>，与后续检查属于不同范围。</p></section><section class="chapter" id="chapter-sources"><div class="chapter-number">CHAPTER 08</div><p class="chapter-source">可编辑源：<a href="美术来源与发布范围.md">Docs/美术来源与发布范围.md</a></p><h2 id="sources--美术来源与发布范围">美术来源与发布范围</h2>
+<p>历史保存 <strong>264/264</strong>、公开样例 <strong>204/204</strong>，与后续检查属于不同范围。</p></section><section class="chapter" id="chapter-sources"><div class="chapter-number">CHAPTER 10</div><p class="chapter-source">可编辑源：<a href="美术来源与发布范围.md">Docs/美术来源与发布范围.md</a></p><h2 id="sources--美术来源与发布范围">美术来源与发布范围</h2>
 <p>DesertBuildingLab 是编辑阶段使用的模块化建筑工具。源码、模块规则和资源替换接口可以独立阅读；美术套件用于演示这些接口。公开版使用本项目制作的模型、程序绘制的表面贴图以及明确标注的 AI 颜色贴图。</p>
 <p>项目最初受到 <a href="https://oskarstalberg.com/game/house/index.html" rel="noopener noreferrer">Oskar Stålberg 的 Brick Block</a> 交互房屋实验启发，主要参考单元格增减与邻接自动更新的操作思路；网址中的 <code>house</code> 是该作品页面路径。当前 Unreal 插件、模块规则和公开美术套件由本项目实现与制作，未移植或收录原作代码、模型或贴图。该链接作为灵感来源致谢，原作品的资源不纳入本项目 MIT 发布范围。<a href="https://oskarstalberg.com/" rel="noopener noreferrer">作者官网</a>。</p>
 <h3 id="sources--当前套件的制作方式">当前套件的制作方式</h3>
@@ -622,7 +679,7 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <p>公开资源导入的最终检查应包括：所有正式模块能加载、材质槽有实际材质、没有指向开发机 <code>/Game</code> 测试资产或缺失贴图、门窗仍是贯穿的洞、楼梯与碰撞一致，以及保存后的建筑能重新打开。旧开发版的测试结果不能代替替换资源后的检查。</p>
 <h3 id="sources--对贡献者的要求">对贡献者的要求</h3>
 <p>新增资源须登记作者、制作方式、适用许可证、模块尺寸、原点、轴向、占用格、材质槽、UV/顶点色和碰撞要求。AI 辅助资源应标明使用范围。下载的付费、免费或订阅资产都要核对允许公开再分发的范围；“免费使用”与“可把原始资源开源”是不同的权限。</p>
-<p>代码许可证与美术资源许可证分别声明。引擎 API 引用、引擎内置资源路径和导入脚本不包含 Unreal Engine 本身；使用者仍需自行安装相应版本的引擎。</p></section><section class="chapter" id="chapter-sourceart"><div class="chapter-number">CHAPTER 09</div><p class="chapter-source">可编辑源：<a href="../SourceArt/README.md">SourceArt/README.md</a></p><h2 id="sourceart--可编辑的建筑源资源">可编辑的建筑源资源</h2>
+<p>代码许可证与美术资源许可证分别声明。引擎 API 引用、引擎内置资源路径和导入脚本不包含 Unreal Engine 本身；使用者仍需自行安装相应版本的引擎。</p></section><section class="chapter" id="chapter-sourceart"><div class="chapter-number">CHAPTER 11</div><p class="chapter-source">可编辑源：<a href="../SourceArt/README.md">SourceArt/README.md</a></p><h2 id="sourceart--可编辑的建筑源资源">可编辑的建筑源资源</h2>
 <p>这里包含 52 个正式模块 FBX 和 31 张 PNG。<code>manifest.json</code> 登记每个文件的尺寸、SHA、材质槽、Style 槽、碰撞和原运行资产映射。<code>verification.json</code> 是本次实际文件核查结果；它不代表 Unreal 的渲染测试或美术验收。</p>
 <h3 id="sourceart--模型导入">模型导入</h3>
 <p>FBX 保留了源模型的顶点、索引、法线、切线、UV、顶点色、材质槽、模型变换、UCX 和连接数据，只清除了制作电脑的文件路径。清理使用 Blender 内置 FBX 读写库完成，没有把模型重新构造为 Blender 网格，也没有降低模型精度。</p>
@@ -654,12 +711,12 @@ p{margin:13px 0}ul,ol{padding-left:25px}li{padding-left:4px;margin:8px 0}code{fo
 <p>安装 Blender 后，在仓库根目录运行：</p>
 <pre><code>blender --background --factory-startup --python Tools/prepare_source_art_blender.py -- --check-only</code></pre>
 <p>它重新解析 52 个 FBX，并核对所有逻辑字段、几何统计、无绝对路径、单位/轴向/模型变换、实际运行厘米包围盒，以及 31 张纹理的 SHA/PNG 信息。清单的 <code>actual_bounds_cm</code> 使用 <code>minimum_cm</code>、<code>maximum_cm</code>、<code>dimensions_cm</code>；原点使用 <code>pivot_cm</code>。该命令只读检查源资源，不会打开或修改你在 Blender 中正在编辑的场景。</p>
-<p>编辑资源后，旧 SHA 会失效；应更新 manifest 并在 Unreal 重新导入自己的资源副本。改变楼梯宽度、踏步、平台、出口位置或模块占用尺寸时，也要更新 Style 的规则参数。更换颜色贴图可只替换材质，改变模块轮廓则要同时检查接缝、碰撞和放置规则。</p></section><section class="chapter" id="chapter-assetlicense"><div class="chapter-number">CHAPTER 10</div><p class="chapter-source">可编辑源：<a href="../ASSET_LICENSE.md">ASSET_LICENSE.md</a></p><h2 id="assetlicense--美术资源许可与来源">美术资源许可与来源</h2>
+<p>编辑资源后，旧 SHA 会失效；应更新 manifest 并在 Unreal 重新导入自己的资源副本。改变楼梯宽度、踏步、平台、出口位置或模块占用尺寸时，也要更新 Style 的规则参数。更换颜色贴图可只替换材质，改变模块轮廓则要同时检查接缝、碰撞和放置规则。</p></section><section class="chapter" id="chapter-assetlicense"><div class="chapter-number">CHAPTER 12</div><p class="chapter-source">可编辑源：<a href="../ASSET_LICENSE.md">ASSET_LICENSE.md</a></p><h2 id="assetlicense--美术资源许可与来源">美术资源许可与来源</h2>
 <p>本仓库的插件源码、工具与文档采用 <a href="#chapter-license">MIT License</a>。本项目制作并包含在 <code>SourceArt/</code> 与 <code>Examples/Content/DesertBuildingLabOpenSource/</code> 中的模型、贴图、材质和建筑定义，同样按 MIT 许可提供；使用这些文件时保留本仓库的许可与版权说明。</p>
 <p>公开套件包含 52 个模块模型的 FBX 源文件、31 张纹理源文件，以及可以导入 UE 5.8.2 项目的示例资产。六张木材贴图使用本项目独立制作的替代图。原开发项目中使用过的 Adobe 内置木材输出和 Fab 材质没有被包含在这个公开套件内。示例资产只引用套件中的自制资源、UE 自带资源和本插件的类。</p>
 <p>制作过程中使用了 C++、Blender 自动化、绘制与烘焙工具，部分概念和纹理使用 AI 辅助生成。这里提供的是这些文件的可编辑源资源与技术实现，不宣称它们全部由人工手工建模或手绘。</p>
 <p>本许可不覆盖 Unreal Engine、Blender、Substance 3D 软件本身及其内置或商业资源。运行和编辑示例需要自行安装并获得相应软件的使用权。以后接入的第三方模型、材质和贴图，应遵守各自原始许可；插件的自动收纳功能不会改变它们的授权。</p>
-<p>资源的文件、尺寸、UV、法线和替换约定见 <a href="../SourceArt/manifest.json">SourceArt 清单</a>、<a href="#chapter-sourceart">源资源说明</a> 和 <a href="#chapter-art">美术接入规范</a>。</p></section><section class="chapter" id="chapter-license"><div class="chapter-number">CHAPTER 11</div><p class="chapter-source">可编辑源：<a href="../LICENSE">LICENSE</a></p><pre class="license"><code>MIT License
+<p>资源的文件、尺寸、UV、法线和替换约定见 <a href="../SourceArt/manifest.json">SourceArt 清单</a>、<a href="#chapter-sourceart">源资源说明</a> 和 <a href="#chapter-art">美术接入规范</a>。</p></section><section class="chapter" id="chapter-license"><div class="chapter-number">CHAPTER 13</div><p class="chapter-source">可编辑源：<a href="../LICENSE">LICENSE</a></p><pre class="license"><code>MIT License
 
 Copyright (c) 2026 Fred
 

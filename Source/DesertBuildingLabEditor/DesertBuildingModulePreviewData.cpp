@@ -29,7 +29,7 @@ FDesertModulePreviewData DesertMakeModulePreviewData(const ADesertBuilding* Sour
         for(const FDesertRoofDecorationPart& SourcePart:Source->GetRoofDecorationParts(Decoration))
         {
             if(!SourcePart.Mesh) continue;
-            if(SourcePart.Mesh->IsCompiling()) {Data.bWaitingForCompilation=true;continue;}
+            if(SourcePart.Mesh->IsCompiling()) {Data.bWaitingForCompilation=true;Data.PendingMeshes.AddUnique(SourcePart.Mesh);continue;}
             FDesertModulePreviewPart& Part=Data.Parts.AddDefaulted_GetRef();Part.Mesh=SourcePart.Mesh;Part.Transform=SourcePart.Transform;
             Part.Transform.AddToTranslation(-Center);
             for(int32 Slot=0;Slot<Part.Mesh->GetStaticMaterials().Num();++Slot)
@@ -135,6 +135,11 @@ FDesertModulePreviewData DesertMakeModulePreviewData(const ADesertBuilding* Sour
         }
         if (Kind==EDesertModuleKind::RoofCrown && !Mesh)
         {Data.Description=TEXT("斜顶墙冠模型未配置；没有替代模型"); return Data;}
+        if(Mesh && Mesh->IsCompiling())
+        {
+            Data.SelectedMesh=Mesh;Data.bWaitingForCompilation=true;Data.PendingMeshes.Add(Mesh);
+            Data.Description=TEXT("正式模块网格正在编译，完成后独立预览会自动刷新。");return Data;
+        }
         ADesertBuildingModule* Module=Scene.GetWorld()->SpawnActor<ADesertBuildingModule>(FVector::ZeroVector,
             FRotator(0,Facing*90,0),Spawn);
         if (!Module) {Data.Description=TEXT("模块展示世界创建失败"); return Data;}
@@ -163,7 +168,9 @@ FDesertModulePreviewData DesertMakeModulePreviewData(const ADesertBuilding* Sour
     for (UInstancedStaticMeshComponent* Component : Components)
     {
         UStaticMesh* Mesh=Component ? Component->GetStaticMesh() : nullptr;
-        if (!Mesh || Mesh->IsCompiling() || !Mesh->GetBoundingBox().IsValid) continue;
+        if (!Mesh || !Component->GetInstanceCount()) continue;
+        if (Mesh->IsCompiling()) {Data.bWaitingForCompilation=true;Data.PendingMeshes.AddUnique(Mesh);continue;}
+        if (!Mesh->GetBoundingBox().IsValid) continue;
         for (int32 Instance=0;Instance<Component->GetInstanceCount();++Instance)
         {
             FDesertModulePreviewPart& Part=Data.Parts.AddDefaulted_GetRef(); Part.Mesh=Mesh;
@@ -186,7 +193,8 @@ FDesertModulePreviewData DesertMakeModulePreviewData(const ADesertBuilding* Sour
             Data.Bounds+=Mesh->GetBoundingBox().TransformBy(Part.Transform);
         }
     }
-    if (Data.Parts.IsEmpty()) Data.Description+=TEXT("；当前资源尚未生成可见几何（可能仍在编译）");
+    if (Data.bWaitingForCompilation) Data.Description+=TEXT("；所需网格正在编译，完成后预览会自动刷新。");
+    else if (Data.Parts.IsEmpty()) Data.Description+=TEXT("；当前资源尚未生成可见几何，请检查模型。");
     Model->Destroy();
     return Data;
 }

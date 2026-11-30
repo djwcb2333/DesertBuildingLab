@@ -49,6 +49,7 @@
 #include "Widgets/Input/SButton.h"
 #include "Widgets/Input/SComboButton.h"
 #include "Widgets/Input/SCheckBox.h"
+#include "Widgets/Input/SEditableTextBox.h"
 #include "Framework/MultiBox/MultiBoxBuilder.h"
 #include "Widgets/Input/SSpinBox.h"
 #include "Widgets/Text/STextBlock.h"
@@ -276,6 +277,7 @@ void SDesertBuildingDesigner::Construct(const FArguments& InArgs)
     GhostMaterial->SetMaterialUsage(MATUSAGE_InstancedStaticMeshes);
     GhostMaterial->PostEditChange();
     GhostDynamicMaterial = UMaterialInstanceDynamic::Create(GhostMaterial,GetTransientPackage());
+    DesertPublicArt::EnsureInstalled(PublicArtStatus);
     UDesertBuildingStyle* DefaultStyle=DesertLoadDefaultBuildingStyle();
     ReplaceDraftStyle(DefaultStyle);
     RebuildPreview();
@@ -465,7 +467,44 @@ TSharedRef<SWidget> SDesertBuildingDesigner::MakeRulesPanel()
                     + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SButton).Text(LOCTEXT("RestoreSupportV2","开启自动支柱"))
                         .OnClicked_Lambda([this]{SetAutoSupportColumns(true);return FReply::Handled();})]]]
             + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text_Lambda([this]
-                {return PreviewBuilding?FText::FromString(FString::Printf(TEXT("房间 %d  ·  组合块 %d  ·  支柱 %d"),PreviewBuilding->CellCount,PreviewBuilding->ValidBlockCount,PreviewBuilding->SupportColumnCount)):FText::GetEmpty();}).AutoWrapText(true)]];
+                {return PreviewBuilding?FText::FromString(FString::Printf(TEXT("房间 %d  ·  组合块 %d  ·  支柱 %d"),PreviewBuilding->CellCount,PreviewBuilding->ValidBlockCount,PreviewBuilding->SupportColumnCount)):FText::GetEmpty();}).AutoWrapText(true)]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,5)
+            [SNew(SBorder).Padding(5).BorderBackgroundColor(FLinearColor(.34f,.22f,.045f))
+                .Visibility_Lambda([this]{return !DraftStyle || (!DraftStyle->RoomCellMesh && !DraftStyle->WallSolid)?EVisibility::Visible:EVisibility::Collapsed;})
+                [SNew(SVerticalBox)
+                    + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text(LOCTEXT("MissingRoomKit","当前未配置正式房间模型，可能正在使用程序白模。请使用下方“安装 / 检查”恢复公开美术，再载入 Style；自定义白模工作流可继续使用。"))
+                        .AutoWrapText(true).ColorAndOpacity(FLinearColor(1.f,.82f,.33f))]
+                    + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SButton).Text(LOCTEXT("ReloadDefaultKit","载入已安装的默认美术"))
+                        .OnClicked_Lambda([this]{
+                            if(const UDesertBuildingStyle* Source=DesertLoadDefaultBuildingStyle())
+                            {
+                                ReplaceDraftStyle(Source);bDraftDirty=true;RebuildPreview();RefreshModulePreview();
+                                LastAction=TEXT("已载入默认美术，保留当前建筑布局；保存后才更新素材。");
+                            }
+                            else LastAction=TEXT("未找到默认美术。请先安装资源，或在高级资源槽中选择自定义 Style。");
+                            return FReply::Handled();})]]]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,8,0,1)[SNew(STextBlock).Text(LOCTEXT("PublicArtDir","公开预设美术目录（Content 内）")).Font(FCoreStyle::GetDefaultFontStyle("Bold",10))]
+            + SVerticalBox::Slot().AutoHeight()[SAssignNew(PublicArtPathBox,SEditableTextBox).Text(FText::FromString(DesertPublicArt::ManagedRoot())).ToolTipText(LOCTEXT("PublicArtDirTip","修改项目级目录后，已有预设及其目录内的新旧资产一起迁移；其他项目资产保持原位。"))]
+            + SVerticalBox::Slot().AutoHeight().Padding(0,4)[SNew(SHorizontalBox)
+                + SHorizontalBox::Slot().FillWidth(1).Padding(0,0,2,0)[SNew(SButton).Text(LOCTEXT("PublicArtInstall","安装 / 检查"))
+                    .OnClicked_Lambda([this]{
+                        if(DesertPublicArt::EnsureInstalled(PublicArtStatus))
+                        {
+                            if(PublicArtPathBox) PublicArtPathBox->SetText(FText::FromString(DesertPublicArt::ManagedRoot()));
+                            if(!DraftStyle||(!DraftStyle->RoomCellMesh&&!DraftStyle->WallSolid))
+                                if(const auto* Source=DesertLoadDefaultBuildingStyle()){ReplaceDraftStyle(Source);bDraftDirty=true;}
+                            RebuildPreview();RefreshModulePreview();
+                        }
+                        LastAction=PublicArtStatus;return FReply::Handled();})]
+                + SHorizontalBox::Slot().FillWidth(1)[SNew(SButton).Text(LOCTEXT("PublicArtMove","迁移到此目录"))
+                    .OnClicked_Lambda([this]{
+                        if(!PublicArtPathBox)return FReply::Handled();
+                        const FString NewRoot=PublicArtPathBox->GetText().ToString();
+                        if(FMessageDialog::Open(EAppMsgType::YesNo,LOCTEXT("ConfirmPublicArtMove","迁移当前管理目录下全部资产并更新 Unreal 引用？请确认团队已保存相关资产，并同步 Config 与迁移后的 Content（包含重定向）。目标同名冲突会拒绝。"))!=EAppReturnType::Yes)return FReply::Handled();
+                        if(DesertPublicArt::Relocate(NewRoot,PublicArtStatus))
+                        {PublicArtPathBox->SetText(FText::FromString(DesertPublicArt::ManagedRoot()));RebuildPreview();RefreshModulePreview();}
+                        LastAction=PublicArtStatus;return FReply::Handled();})]]
+            + SVerticalBox::Slot().AutoHeight()[SNew(STextBlock).Text_Lambda([this]{return FText::FromString(PublicArtStatus);}).AutoWrapText(true).ColorAndOpacity(FLinearColor(.8f,.78f,.69f))]];
 }
 
 TSharedRef<SWidget> SDesertBuildingDesigner::MakeContextPanel()
@@ -782,6 +821,7 @@ void SDesertBuildingDesigner::AddReferencedObjects(FReferenceCollector& Collecto
     Collector.AddReferencedObject(HoverCheck.CustomMesh);
     for (TObjectPtr<UInstancedStaticMeshComponent>& Component : GhostComponents) Collector.AddReferencedObject(Component);
     Collector.AddReferencedObject(DisplayedModuleData.SelectedMesh);
+    for(TObjectPtr<UStaticMesh>& Mesh:DisplayedModuleData.PendingMeshes) Collector.AddReferencedObject(Mesh);
     for (FDesertModulePreviewPart& Part : DisplayedModuleData.Parts)
     {Collector.AddReferencedObject(Part.Mesh);for(TObjectPtr<UMaterialInterface>& Material:Part.Materials)Collector.AddReferencedObject(Material);}
 }
@@ -1363,11 +1403,11 @@ FText SDesertBuildingDesigner::GetInvalidDraftText() const
 
 void SDesertBuildingDesigner::SetHoveredCell(TOptional<FIntVector> Cell)
 {
-    if(ActiveTool==10 && DisplayedModuleData.bWaitingForCompilation && PreviewBuilding)
+    if(DisplayedModuleData.bWaitingForCompilation && PreviewBuilding)
     {
         bool bStillCompiling=false;
-        for(const FDesertRoofDecorationPart& Part:PreviewBuilding->GetRoofDecorationParts(MakeRoofDecoration(FIntVector(0,0,1))))
-            if(Part.Mesh && Part.Mesh->IsCompiling()) {bStillCompiling=true;break;}
+        for(const TObjectPtr<UStaticMesh>& Mesh:DisplayedModuleData.PendingMeshes)
+            if(Mesh && Mesh->IsCompiling()) {bStillCompiling=true;break;}
         // 主视口Tick在鼠标静止/离开时仍到此处；只有目标资源完成才重新建立预览组件。
         if(!bStillCompiling) {bModulePreviewNeedsRefresh=true;bHoverNeedsRefresh=true;}
     }

@@ -70,6 +70,12 @@ public:
     static bool CaptureBuildingDesignerScreenshot(FString PngFile);
     UFUNCTION(BlueprintCallable, Category="Desert Editor|Designer")
     static bool StartNewBuildingDesignerDraft();
+    UFUNCTION(BlueprintCallable, Category="Desert Editor|Public Art")
+    static bool InstallPublicArt(FString& Message);
+    UFUNCTION(BlueprintCallable, Category="Desert Editor|Public Art")
+    static bool RelocatePublicArt(const FString& NewRoot,FString& Message);
+    UFUNCTION(BlueprintPure, Category="Desert Editor|Public Art")
+    static FString GetPublicArtRoot();
     UFUNCTION(BlueprintCallable, Category="Desert Editor|Designer")
     static bool UndoBuildingDesignerEdit();
     UFUNCTION(BlueprintCallable, Category="Desert Editor|Designer")

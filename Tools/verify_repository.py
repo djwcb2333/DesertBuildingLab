@@ -25,20 +25,23 @@ try:
     for name in ('LICENSE','ASSET_LICENSE.md','README.md','DesertBuildingLab.uplugin'):
         check('required file '+name,(ROOT/name).is_file())
     descriptor=read(ROOT/'DesertBuildingLab.uplugin')
-    check('plugin version',descriptor['VersionName']=='0.4.9-ui.1')
+    check('plugin version',descriptor['VersionName']=='0.4.9-ui.2')
     check('both runtime and editor modules',set(m['Name'] for m in descriptor['Modules'])=={'DesertBuildingLab','DesertBuildingLabEditor'})
-    verification=read(ROOT/'Docs/Verification_0.4.9-ui.1.json')
+    verification=read(ROOT/'Docs/Verification_0.4.9-ui.2.json')
     check('verification matches current version',verification['version']==descriptor['VersionName'])
     recorded_sources={entry['path'] for entry in verification['source_inventory']}
     actual_sources={p.relative_to(ROOT).as_posix() for p in (ROOT/'Source').rglob('*') if p.is_file()}
     check('verified source inventory is complete',recorded_sources==actual_sources)
     for entry in verification['source_inventory']:
         p=target(entry['path'])
-        check('published source matches verified live source '+entry['path'],p.is_file() and sha(p)==entry['sha256'])
+        check('published source matches current publication inventory '+entry['path'],p.is_file() and sha(p)==entry['sha256'])
+    historical=read(ROOT/'Docs/Verification_0.4.9-ui.1.json')
     check('current and historical engine checks remain distinct',
-          [(r['tested_version'],r['passed'],r['total']) for r in verification['recorded_engine_checks']]==
+          [(r['tested_version'],r['passed'],r['total']) for r in historical['recorded_engine_checks']]==
           [('0.4.9-ui.1',168,168),('0.4.8-stairs.1',250,250),('0.4.8-stairs.1',491,491),('0.4.8-stairs.1',128,128)]
-          and not verification['historical_checks_rerun_on_049'])
+          and not historical['historical_checks_rerun_on_049'] and not verification['historical_regressions_rerun'])
+    check('public asset installer entry point exists',(ROOT/'Install-PublicArt.ps1').is_file() and (ROOT/'Install-PublicArt.cmd').is_file())
+    check('default public style uses managed root','DesertPublicArt::StylePath()' in (ROOT/'Source/DesertBuildingLabEditor/DesertBuildingDefaults.h').read_text(encoding='utf-8'))
     screenshots=read(ROOT/'Docs/Images/ui-screenshots.json')
     check('all screenshot records counted',screenshots['screenshot_count']==len(screenshots['images']))
     for entry in screenshots['images']:

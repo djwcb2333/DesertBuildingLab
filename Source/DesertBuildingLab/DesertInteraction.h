@@ -19,12 +19,12 @@ public:
     ADesertBuildController();
     virtual void BeginPlay() override;
     virtual void PlayerTick(float DeltaTime) override;
-    UPROPERTY(BlueprintReadOnly) TObjectPtr<ADesertBuilding> Building;
-    UPROPERTY(BlueprintReadOnly) FIntVector HoverCell = FIntVector::ZeroValue;
-    UPROPERTY(BlueprintReadOnly) FIntVector AddTarget = FIntVector::ZeroValue;
-    UPROPERTY(BlueprintReadOnly) bool bHasHover = false;
-    UPROPERTY(BlueprintReadOnly) bool bCanAdd = false;
-    UPROPERTY(BlueprintReadOnly) FString StatusMessage;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") TObjectPtr<ADesertBuilding> Building;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") FIntVector HoverCell = FIntVector::ZeroValue;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") FIntVector AddTarget = FIntVector::ZeroValue;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") bool bHasHover = false;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") bool bCanAdd = false;
+    UPROPERTY(BlueprintReadOnly, Category="Desert Building|Interaction") FString StatusMessage;
 private:
     UPROPERTY() TObjectPtr<ACameraActor> OrbitCamera;
     UPROPERTY() TObjectPtr<UDesertBuildingStyle> SandStyle;

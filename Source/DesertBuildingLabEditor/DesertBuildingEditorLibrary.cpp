@@ -275,6 +275,10 @@ ADesertBuilding* UDesertBuildingEditorLibrary::CreateBuilding(FVector Location)
     return Building;
 }
 
+bool UDesertBuildingEditorLibrary::InstallPublicArt(FString& Message){const bool bOK=DesertPublicArt::EnsureInstalled(Message);UE_LOG(LogTemp,Display,TEXT("DesertPublicArt: %s"),*Message);return bOK;}
+bool UDesertBuildingEditorLibrary::RelocatePublicArt(const FString& NewRoot,FString& Message){const bool bOK=DesertPublicArt::Relocate(NewRoot,Message);UE_LOG(LogTemp,Display,TEXT("DesertPublicArt: %s"),*Message);return bOK;}
+FString UDesertBuildingEditorLibrary::GetPublicArtRoot(){return DesertPublicArt::ManagedRoot();}
+
 ADesertBuildingModule* UDesertBuildingEditorLibrary::AddModule(ADesertBuilding* Parent, EDesertModuleKind Kind, FTransform LocalTransform)
 {
     UWorld* World = DesertEditorWorld();
